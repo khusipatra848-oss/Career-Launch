@@ -58,8 +58,6 @@ def register():
             return f"Registration Failed: {error}"
 
     return render_template("register.html")
-
-
 # LOGIN
 @app.route("/login", methods=["GET", "POST"])
 def login():
@@ -85,7 +83,8 @@ def login():
 
                 session["user_id"] = user["id"]
                 session["user_name"] = user["full_name"]
-session["role"] = user["role"]
+                session["role"] = user["role"]
+
                 return redirect("/dashboard")
 
             else:
@@ -95,7 +94,6 @@ session["role"] = user["role"]
             return f"Login Failed: {error}"
 
     return render_template("login.html")
-
 
 # DASHBOARD
 @app.route("/dashboard")
